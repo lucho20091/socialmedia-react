@@ -6,6 +6,7 @@ import SignInPage from "./pages/SignIn";
 import ProfilePage from "./pages/Profile";
 import NotFoundPage from "./pages/NotFound";
 import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
 function App() {
   return (
     <BrowserRouter>
@@ -14,7 +15,14 @@ function App() {
         <Route path={ROUTES.HOME} element={<HomePage />} />
         <Route path={ROUTES.SIGN_IN} element={<SignInPage />} />
         <Route path={ROUTES.POST} element={<PostPage />} />
-        <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+        <Route
+          path={ROUTES.PROFILE}
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
